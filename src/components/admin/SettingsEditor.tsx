@@ -160,7 +160,7 @@ export function SettingsEditor({
       <div className="adm-card" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div className="adm-kpi-l">Products (Homepage &amp; /products)</div>
         {products.map((p, i) => (
-          <div key={p.slug} style={{ paddingTop: 14, borderTop: "1px solid var(--line)", display: "grid", gridTemplateColumns: "160px 1fr 130px 110px", gap: 10 }}>
+          <div key={p.slug} className="adm-product-row" style={{ paddingTop: 14, borderTop: "1px solid var(--line)" }}>
             <input
               className="adm-input"
               value={p.name}

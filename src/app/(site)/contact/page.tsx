@@ -74,7 +74,7 @@ export default function ContactPage() {
 
       <section className="section">
         <div style={{ maxWidth: 880, margin: "0 auto", display: "flex", flexDirection: "column" }}>
-          {DOORS.map((d, i) => {
+          {DOORS.map((d) => {
             const inner = (
               <>
                 <div style={{ fontFamily: "var(--mono)", fontSize: "var(--s-1)", textTransform: "uppercase", letterSpacing: ".14em", color: "var(--ink-3)" }}>
@@ -89,22 +89,12 @@ export default function ContactPage() {
                 <span style={{ color: "var(--ink-3)", fontFamily: "var(--mono)", fontSize: "var(--s-2)" }}>{d.cta}</span>
               </>
             );
-            const rowStyle: React.CSSProperties = {
-              display: "grid",
-              gridTemplateColumns: "200px 1fr auto",
-              gap: 32,
-              alignItems: "center",
-              padding: "32px 0",
-              borderTop: "1px solid var(--line)",
-              borderBottom: i === DOORS.length - 1 ? "1px solid var(--line)" : undefined,
-              textDecoration: "none",
-            };
             return d.internal ? (
-              <Link key={d.num} href={d.href} className="reveal" style={rowStyle}>
+              <Link key={d.num} href={d.href} className="reveal contact-door">
                 {inner}
               </Link>
             ) : (
-              <a key={d.num} href={d.href} className="reveal" style={rowStyle}>
+              <a key={d.num} href={d.href} className="reveal contact-door">
                 {inner}
               </a>
             );
@@ -129,12 +119,14 @@ export default function ContactPage() {
         <a
           href={`mailto:${SITE.email}`}
           style={{
+            display: "inline-block",
             fontFamily: "var(--serif)",
-            fontSize: "clamp(36px,5vw,72px)",
+            fontSize: "clamp(24px,5.5vw,72px)",
             color: "var(--ink)",
             borderBottom: "1px solid var(--ink-3)",
             paddingBottom: 8,
             letterSpacing: "-0.02em",
+            wordBreak: "break-word",
           }}
         >
           {SITE.email}

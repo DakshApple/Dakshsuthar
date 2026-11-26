@@ -157,7 +157,12 @@
   margin-bottom: 6px;
 }
 
-.adm-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+.adm-card:has(.adm-table) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.adm-product-row { display: grid; grid-template-columns: 160px 1fr 130px 110px; gap: 10px; }
+@media (max-width: 760px) {
+  .adm-product-row { grid-template-columns: 1fr; }
+}
 .adm-table th {
   text-align: left;
   font-family: var(--mono);

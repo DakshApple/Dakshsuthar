@@ -261,11 +261,11 @@ export default function PressPage() {
           </div>
         </div>
 
-        <div style={{ textAlign: "center", marginTop: 64 }}>
+        <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", marginTop: 64 }}>
           <Link href="/contact" className="btn btn--primary">
             Invite Daksh to speak <span className="arrow">→</span>
           </Link>
-          <a href={`mailto:${SITE.email}?subject=Media%20request`} className="btn btn--ghost" style={{ marginLeft: 16 }}>
+          <a href={`mailto:${SITE.email}?subject=Media%20request`} className="btn btn--ghost">
             Media email <span className="arrow">↗</span>
           </a>
         </div>

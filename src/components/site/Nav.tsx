@@ -39,8 +39,8 @@ export function Nav() {
             <span>Book a call</span>
             <span className="arrow">→</span>
           </Link>
-          <button className="nav__menu" onClick={() => setOpenAtPath((p) => (p === pathname ? null : pathname))} aria-label="Menu" aria-expanded={open}>
-            Menu
+          <button className="nav__menu" onClick={() => setOpenAtPath((p) => (p === pathname ? null : pathname))} aria-label={open ? "Close menu" : "Menu"} aria-expanded={open}>
+            {open ? "Close" : "Menu"}
           </button>
         </div>
       </nav>

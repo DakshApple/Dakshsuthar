@@ -14,46 +14,58 @@ function liveOrFilter() {
 
 /** All live posts, newest first (no body). */
 export async function getPublishedPosts(): Promise<PublicPost[]> {
-  const { data, error } = await supabaseAdmin
-    .from("posts")
-    .select(POST_LIST_COLS)
-    .or(liveOrFilter())
-    .order("published_at", { ascending: false, nullsFirst: false })
-    .order("id", { ascending: false });
+  try {
+    const { data, error } = await supabaseAdmin
+      .from("posts")
+      .select(POST_LIST_COLS)
+      .or(liveOrFilter())
+      .order("published_at", { ascending: false, nullsFirst: false })
+      .order("id", { ascending: false });
 
-  if (error || !data) return [];
-  return data.map((r) => {
-    const mapped = mapPostRow({ ...(r as RawPostRow), content: "" });
-    const { content, ...rest } = mapped;
-    void content;
-    return rest;
-  });
+    if (error || !data) return [];
+    return data.map((r) => {
+      const mapped = mapPostRow({ ...(r as RawPostRow), content: "" });
+      const { content, ...rest } = mapped;
+      void content;
+      return rest;
+    });
+  } catch {
+    return [];
+  }
 }
 
 /** All live posts with body (used by RSS / AI grounding). */
 export async function getPublishedPostsWithBody(): Promise<Post[]> {
-  const { data, error } = await supabaseAdmin
-    .from("posts")
-    .select("*")
-    .or(liveOrFilter())
-    .order("published_at", { ascending: false, nullsFirst: false })
-    .order("id", { ascending: false });
+  try {
+    const { data, error } = await supabaseAdmin
+      .from("posts")
+      .select("*")
+      .or(liveOrFilter())
+      .order("published_at", { ascending: false, nullsFirst: false })
+      .order("id", { ascending: false });
 
-  if (error || !data) return [];
-  return (data as RawPostRow[]).map(mapPostRow);
+    if (error || !data) return [];
+    return (data as RawPostRow[]).map(mapPostRow);
+  } catch {
+    return [];
+  }
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
-  const { data, error } = await supabaseAdmin
-    .from("posts")
-    .select("*")
-    .eq("slug", slug)
-    .or(liveOrFilter())
-    .limit(1)
-    .maybeSingle();
+  try {
+    const { data, error } = await supabaseAdmin
+      .from("posts")
+      .select("*")
+      .eq("slug", slug)
+      .or(liveOrFilter())
+      .limit(1)
+      .maybeSingle();
 
-  if (error || !data) return null;
-  return mapPostRow(data as RawPostRow);
+    if (error || !data) return null;
+    return mapPostRow(data as RawPostRow);
+  } catch {
+    return null;
+  }
 }
 
 /** Admin-only preview lookup (includes drafts & future scheduled posts). */
