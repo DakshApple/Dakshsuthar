@@ -8,13 +8,17 @@ export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
   title: "AI Automation Company in India | Genartml, Ahmedabad",
   description:
-    "Genartml builds voice AI agents, workflow automation and custom AI for Indian businesses. From finding what to automate to deployment and team training.",
+    "Genartml builds voice AI agents, workflow automation and custom AI for Indian businesses. Book a free 30-minute AI consultation to map what to automate.",
   path: "/genartml",
   image: "/opengraph-image",
   absoluteTitle: true,
 });
 
 const FAQS = [
+  {
+    q: "What happens on Genartml's free 30-minute AI consultation call?",
+    a: "We spend 30 minutes understanding how your business operates today, show you the exact places where AI can speed up your work and support growth, and tell you honestly where AI does not make sense yet so you avoid wasted spend. There is no cost and no obligation.",
+  },
   {
     q: "What does an AI automation company actually do?",
     a: "We sit with your team to identify repetitive manual work across calls, WhatsApp, CRM, and back-office tools, build voice AI agents or workflow systems to handle it reliably, deploy them into your existing operations, and train your staff so the system keeps running after handover.",
@@ -65,6 +69,14 @@ export default async function GenartmlPage() {
         <p className="page-hero__sub">
           Genartml is an AI automation company in Ahmedabad. We find what in your business should be automated, build it, deploy it and train your team to use it. Voice AI agents, workflow automation and custom AI systems.
         </p>
+        <div style={{ display: "flex", gap: 16, marginTop: 32, flexWrap: "wrap" }}>
+          <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
+            Book a free 30-min AI consultation <span className="arrow">→</span>
+          </Link>
+          <Link href="/blog/free-30-minute-ai-consultation-genartml" className="btn btn--ghost">
+            Why we started this <span className="arrow">↗</span>
+          </Link>
+        </div>
       </section>
 
       <section className="case">
@@ -99,6 +111,47 @@ export default async function GenartmlPage() {
               <p>
                 If you have enquiries falling through the cracks after hours, or an operations process that eats your team&apos;s time every day, that&apos;s where we start.
               </p>
+            </div>
+          </div>
+
+          <div className="case__block reveal">
+            <h2 className="case__label">Free 30-min AI consultation</h2>
+            <div className="case__body">
+              <div className="consult-box">
+                <div className="consult-box__badge">
+                  <span className="d"></span>
+                  Free · 30 minutes · No obligation
+                </div>
+                <h3>Find out where AI helps your business, and where it doesn&apos;t.</h3>
+                <p>
+                  Most business owners know AI could speed up their team, yet nobody gives them a straight answer without trying to push a retainer. Take a free 30-minute consultation call with Genartml before spending a rupee.
+                </p>
+                <ul>
+                  <li>
+                    <span>
+                      <strong>Understand your business first:</strong> we walk through how enquiries, follow-ups, operations, and reporting run in your company today.
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <strong>Suggest where AI creates real speed:</strong> we point to the exact bottlenecks where voice agents or workflow automation save hours and support growth.
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <strong>Tell you where NOT to use AI:</strong> if a task is better solved with a simpler process or human judgment, we say so plainly.
+                    </span>
+                  </li>
+                </ul>
+                <div style={{ display: "flex", gap: 16, marginTop: 24, flexWrap: "wrap", alignItems: "center" }}>
+                  <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
+                    Claim your free 30-min call <span className="arrow">→</span>
+                  </Link>
+                  <Link href="/blog/free-30-minute-ai-consultation-genartml" style={{ fontFamily: "var(--mono)", fontSize: 12, color: "var(--ink-2)", textDecoration: "underline" }}>
+                    Read the announcement post
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -165,14 +218,14 @@ export default async function GenartmlPage() {
             <h2 className="case__label">Contact / Try it</h2>
             <div className="case__body">
               <p>
-                If you have a process that eats your team&apos;s time, reach out. We&apos;ll look at it together and tell you plainly what is worth automating.
+                Start with a free 30-minute AI consultation call, or write directly with the workflow slowing your team down. We&apos;ll look at your business together and tell you plainly what is worth automating.
               </p>
               <div style={{ display: "flex", gap: 16, marginTop: 24, flexWrap: "wrap" }}>
-                <Link href="/contact" className="btn btn--primary">
-                  Contact Genartml <span className="arrow">→</span>
+                <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
+                  Book free 30-min AI consultation <span className="arrow">→</span>
                 </Link>
-                <Link href="/book" className="btn btn--ghost">
-                  Book a call <span className="arrow">↗</span>
+                <Link href="/contact" className="btn btn--ghost">
+                  Contact Genartml <span className="arrow">↗</span>
                 </Link>
               </div>
               <div style={{ marginTop: 28, fontFamily: "var(--mono)", fontSize: 12, color: "var(--ink-3)" }}>

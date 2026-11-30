@@ -102,6 +102,14 @@ export default async function ProductsPage() {
           <p style={{ color: "var(--ink-2)", fontSize: "var(--s-3)", lineHeight: 1.7 }} className="reveal">
             Different markets, different users, same standard: software that works reliably in practice.
           </p>
+          <div className="reveal" style={{ display: "flex", gap: 16, marginTop: 28, flexWrap: "wrap", alignItems: "center" }}>
+            <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
+              Free 30-min AI consultation (Genartml) <span className="arrow">→</span>
+            </Link>
+            <Link href="/blog/free-30-minute-ai-consultation-genartml" style={{ fontFamily: "var(--mono)", fontSize: 12, color: "var(--ink-2)", textDecoration: "underline" }}>
+              Read what happens on the call
+            </Link>
+          </div>
         </div>
       </section>
     </>

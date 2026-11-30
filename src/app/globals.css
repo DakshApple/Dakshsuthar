@@ -1603,3 +1603,112 @@ img, svg, iframe { display: block; max-width: 100%; }
     justify-content: center;
   }
 }
+
+/* ──────────────────────────────
+   GENARTML FREE AI CONSULTATION
+   ────────────────────────────── */
+.consult-banner {
+  margin-top: 48px;
+  padding: 36px 40px;
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  background: var(--bg-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.consult-banner__left {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.consult-banner__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--live);
+  margin-bottom: 14px;
+}
+.consult-banner__title {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.consult-banner__desc {
+  color: var(--ink-2);
+  font-size: var(--s-2);
+  line-height: 1.65;
+  max-width: 60ch;
+}
+.consult-banner__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.consult-banner__link {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--line-2);
+  padding-bottom: 2px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.consult-banner__link:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.consult-box {
+  padding: 32px;
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  background: var(--bg-2);
+}
+.consult-box__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--live);
+  margin-bottom: 16px;
+}
+.consult-box__badge .d {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--live);
+  animation: pulse 2.4s infinite;
+}
+
+@media (max-width: 720px) {
+  .consult-banner {
+    margin-top: 32px;
+    padding: 24px 20px;
+    gap: 20px;
+  }
+  .consult-banner__actions {
+    width: 100%;
+  }
+  .consult-banner__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .consult-box {
+    padding: 24px 20px;
+  }
+}

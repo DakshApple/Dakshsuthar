@@ -123,6 +123,28 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
+
+        <div className="consult-banner reveal">
+          <div className="consult-banner__left">
+            <div className="consult-banner__eyebrow">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brands/genartml-mark-light.png" alt="Genartml" width={18} height={18} />
+              <span>Genartml · Free 30-minute AI consultation</span>
+            </div>
+            <h3 className="consult-banner__title">Not sure where AI fits in your business?</h3>
+            <p className="consult-banner__desc">
+              Get on a free 30-minute consultation call with us at Genartml. We&apos;ll understand how your business runs, show you where AI can speed things up and help you grow, and tell you plainly where you don&apos;t need AI yet.
+            </p>
+          </div>
+          <div className="consult-banner__actions">
+            <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
+              Book free 30-min call <span className="arrow">→</span>
+            </Link>
+            <Link href="/blog/free-30-minute-ai-consultation-genartml" className="consult-banner__link">
+              Why we&apos;re offering this ↗
+            </Link>
+          </div>
+        </div>
       </section>
 
       {/* PROOF */}
@@ -304,11 +326,14 @@ export default async function HomePage() {
             <em>Once I know why.</em>
           </h2>
           <p className="book__sub reveal">
-            Tell me what you want to talk about. If there&apos;s a clear reason to meet, I&apos;ll see you there. I read every submission personally.
+            Book a free 30-minute AI consultation with Genartml to map where AI can speed up your business, or reach out for a founder conversation. Tell me what you want to talk about and I&apos;ll read it personally.
           </p>
-          <div className="reveal">
-            <Link href="/book" className="btn btn--primary">
-              Start booking <span className="arrow">→</span>
+          <div className="reveal" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+            <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
+              Free 30-min AI consultation <span className="arrow">→</span>
+            </Link>
+            <Link href="/book" className="btn btn--ghost">
+              Founder meeting <span className="arrow">↗</span>
             </Link>
           </div>
         </div>

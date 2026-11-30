@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 import { trackEvent } from "./Tracker";
 
 const TOPICS = [
+  "Free 30-min AI consultation (Genartml)",
   "Business & startups",
   "AI & technology",
   "Product development",
@@ -48,6 +49,9 @@ export function BookingFlow() {
         setTopic("Founder chat");
         setContext("Booked directly, happy to fill in why on the call.");
         setStep(3);
+      } else if (params.get("topic") === "free-ai-consultation") {
+        setTopic("Free 30-min AI consultation (Genartml)");
+        setStep(2);
       }
     }, 0);
     return () => clearTimeout(id);

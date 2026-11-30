@@ -286,6 +286,8 @@ export const COVER_ALTS: Record<string, string> = {
     "Black cover with the title 'Don't ask AI what to do. Ask it to argue with you.', comparing 'What should I do?' crossed out with 'Give me the best case against my plan.'",
   "books-for-founders":
     "Dark cover with a row of book spines in black, white and grey, and the title 'The books that actually changed how I think as a founder.'",
+  "free-30-minute-ai-consultation-genartml":
+    "Black editorial cover titled 'Free 30-minute AI consultations at Genartml' showing where AI helps a business and where it does not, signed Daksh.",
 };
 
 /** Format a Date or ISO string in IST (+05:30) W3C format for XML sitemaps and JSON-LD. */

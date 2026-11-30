@@ -9,6 +9,7 @@ const schema = z.object({ question: z.string().min(2).max(600) });
 const FOUNDER_FACTS = `
 Name: Daksh Suthar, based in Ahmedabad, India.
 Role: Founder of Genartml (https://genartml.com), an AI automation company in Ahmedabad with a team of 9 building voice AI agents, workflow automation, custom AI systems and websites for Indian businesses (solar, real estate, healthcare, hospitality, export, coaching, agritech).
+Free Consultation: Genartml offers a free 30-minute AI consultation call (bookable at /book?topic=free-ai-consultation) to understand a business, map where AI speeds up operations and growth, and tell founders honestly where AI is not needed yet.
 Main Goal: By Diwali 2027, Genartml is the company Ahmedabad thinks of first when a business needs software or AI built properly.
 Products funded by Genartml's client work:
 - Extuter (https://extuter.com): AI study companion for JEE and NEET aspirants, launched publicly on 3 October 2026 to make exam prep less boring and more active.
@@ -66,9 +67,9 @@ export async function POST(req: Request) {
 
     const ql = question.toLowerCase();
     let answer = "";
-    if (ql.includes("client") || ql.includes("genartml") || ql.includes("price") || ql.includes("charge")) {
+    if (ql.includes("client") || ql.includes("genartml") || ql.includes("price") || ql.includes("charge") || ql.includes("consult") || ql.includes("free")) {
       answer =
-        "At Genartml, our nine-person team in Ahmedabad works as an end-to-end AI automation partner: finding what is worth automating, building voice AI agents, workflows, and custom AI systems, deploying them, and training your staff. The goal right now is becoming the company Ahmedabad thinks of first by Diwali 2027. If you want to scope a build, book a call on /book.";
+        "At Genartml, we offer a free 30-minute AI consultation call to understand how your business operates, show where AI can speed up your work and growth, and tell you plainly where AI does not make sense yet. Beyond that, our nine-person team in Ahmedabad builds voice AI agents, workflows, and custom AI systems end to end. Book your 30-minute slot at /book?topic=free-ai-consultation.";
     } else if (ql.includes("drop out") || ql.includes("college") || ql.includes("routine")) {
       answer =
         "I dropped out of college in 2025 because I had already started building seriously and needed all my hours back. It's not a badge, just a practical trade so I could work full-time on Genartml, Extuter, and Evoluter.";

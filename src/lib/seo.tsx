@@ -244,6 +244,25 @@ export function genartmlPageSchema(faqs: { q: string; a: string }[]): Json {
           "Genartml is an AI automation company in Ahmedabad building voice AI agents, workflow automation and custom AI systems for Indian businesses.",
         areaServed: ["Ahmedabad", "India"],
         provider: { "@id": ORG_ID },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Genartml AI Consultation & Automation Services",
+          itemListElement: [
+            {
+              "@type": "Offer",
+              name: "Free 30-Minute AI Consultation",
+              price: "0",
+              priceCurrency: "INR",
+              url: absoluteUrl("/book?topic=free-ai-consultation"),
+              itemOffered: {
+                "@type": "Service",
+                name: "Free 30-Minute AI Consultation",
+                description:
+                  "A free 30-minute call with Genartml to understand your business, identify where AI speeds up operations and growth, and tell you plainly where AI is not needed yet.",
+              },
+            },
+          ],
+        },
       },
       faqObject(faqs),
     ],

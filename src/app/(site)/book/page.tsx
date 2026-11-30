@@ -2,8 +2,9 @@ import { BookingFlow } from "@/components/site/BookingFlow";
 import { JsonLd, breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Book a meeting",
-  description: "Get on Daksh's calendar. Tell me what we're here to talk about; I read every submission.",
+  title: "Book a meeting or Free 30-min AI consultation",
+  description:
+    "Book a meeting with Daksh or claim a free 30-minute AI consultation with Genartml to map where AI fits your business and where it does not.",
   path: "/book",
   image: "/opengraph-image",
 });
@@ -24,7 +25,7 @@ export default function BookPage() {
           <em>Once I know why.</em>
         </h1>
         <p className="page-hero__sub">
-          Tell me what you want to talk about. If there&apos;s a clear reason to meet, I&apos;ll see you there. I read every submission personally, usually within a few hours. Calendar syncs live with my Google Calendar, so what you see is what&apos;s actually free.
+          Want a free 30-minute AI consultation for your business with Genartml, or a founder conversation? Tell me briefly what you&apos;re working on and pick a time. On Genartml consultation calls, we look at how your business runs, show where AI speeds up work and growth, and tell you plainly where AI isn&apos;t needed.
         </p>
         <div className="author-pill">
           {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -21,10 +21,11 @@ const DOORS = [
   },
   {
     num: "02 · Genartml",
-    title: "Hire Genartml for an AI build",
-    desc: "Voice agents, workflow automation, and custom AI. Include your use case and timeline so we can scope faster.",
-    cta: "Email →",
-    href: `mailto:${SITE.email}?subject=Genartml%20project%20inquiry`,
+    title: "Free 30-minute AI consultation",
+    desc: "We look at how your business operates, show where AI can speed up work and support growth, and tell you plainly where you do not need AI yet.",
+    cta: "Book free 30m →",
+    href: "/book?topic=free-ai-consultation",
+    internal: true,
   },
   {
     num: "03 · Speaking",
