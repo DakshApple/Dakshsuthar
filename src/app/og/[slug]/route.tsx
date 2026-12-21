@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { getPostBySlug, plainTitle } from "@/lib/posts";
+import { getPostBySlugForPreview, plainTitle } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
 
@@ -17,14 +17,14 @@ async function loadSignatureUri() {
 export async function GET(_req: Request, context: { params: Promise<{ slug: string }> }) {
   const { slug } = await context.params;
   const [post, sigUri] = await Promise.all([
-    getPostBySlug(slug).catch(() => null),
+    getPostBySlugForPreview(slug).catch(() => null),
     loadSignatureUri(),
   ]);
 
-  const title = post ? plainTitle(post.title) : "Inside my head | Daksh Suthar";
-  const excerpt = post?.excerpt || "Notes on building, business, AI, and startups.";
-  const category = post?.category || "Journal";
-  const readTime = post ? `${post.readingMinutes} min read` : "Essay";
+  const title = post ? plainTitle(post.title) : "Notes from building Genartml";
+  const excerpt = post?.excerpt || "Honest notes on building an AI company in India.";
+  const category = (post?.category || "Founder Notes").toUpperCase();
+  const readTime = post ? `${post.readingMinutes} MIN READ` : "BLOG POST";
 
   return new ImageResponse(
     (
@@ -38,51 +38,49 @@ export async function GET(_req: Request, context: { params: Promise<{ slug: stri
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "70px 82px",
-          border: "1px solid #1F1F1F",
-          fontFamily: "sans-serif",
+          fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <span
-              style={{
-                padding: "8px 18px",
-                border: "1px solid #2A2A2A",
-                borderRadius: 999,
-                fontSize: 18,
-                letterSpacing: 3,
-                textTransform: "uppercase",
-                color: "#FAFAFA",
-              }}
-            >
-              {category}
-            </span>
-            <span style={{ fontSize: 18, letterSpacing: 2, textTransform: "uppercase", color: "#6E6E6E" }}>
-              {readTime}
-            </span>
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{ width: 10, height: 10, borderRadius: 999, background: "#7FE7A4" }} />
-            <span style={{ fontSize: 18, letterSpacing: 3, textTransform: "uppercase", color: "#B8B8B8" }}>
-              JOURNAL
-            </span>
-          </div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            fontFamily: "monospace",
+            fontSize: 16,
+            letterSpacing: 3,
+            textTransform: "uppercase",
+            color: "#8A8A8A",
+          }}
+        >
+          <span>{category}</span>
+          <span style={{ margin: "0 14px", color: "#4A4A4A" }}>·</span>
+          <span>{readTime}</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div
             style={{
-              fontSize: title.length > 65 ? 54 : 66,
-              lineHeight: 1.06,
-              letterSpacing: -1.5,
+              fontSize: title.length > 68 ? 50 : title.length > 48 ? 58 : 66,
+              lineHeight: 1.08,
+              letterSpacing: -1.4,
               color: "#FAFAFA",
               maxWidth: 1020,
+              fontFamily: "serif",
             }}
           >
             {title}
           </div>
-          <div style={{ display: "flex", fontSize: 25, color: "#B8B8B8", lineHeight: 1.45, maxWidth: 940 }}>
-            {excerpt.length > 150 ? `${excerpt.slice(0, 150)}…` : excerpt}
+          <div
+            style={{
+              display: "flex",
+              fontSize: 22,
+              fontFamily: "sans-serif",
+              color: "#A8A8A8",
+              lineHeight: 1.45,
+              maxWidth: 920,
+            }}
+          >
+            {excerpt.length > 145 ? `${excerpt.slice(0, 145)}…` : excerpt}
           </div>
         </div>
 
@@ -91,22 +89,22 @@ export async function GET(_req: Request, context: { params: Promise<{ slug: stri
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #1F1F1F",
+            borderTop: "1px solid #222222",
             paddingTop: 22,
-            fontSize: 20,
-            color: "#6E6E6E",
-            letterSpacing: 2,
+            fontFamily: "monospace",
+            fontSize: 16,
+            color: "#767676",
+            letterSpacing: 2.5,
             textTransform: "uppercase",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            {sigUri ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={sigUri} width={85} height={46} alt="" />
-            ) : null}
-            <span style={{ color: "#FAFAFA" }}>Daksh Suthar</span>
-          </div>
           <span>dakshsuthar.com/blog</span>
+          {sigUri ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={sigUri} width={104} height={44} alt="" style={{ objectFit: "contain" }} />
+          ) : (
+            <span style={{ color: "#FAFAFA" }}>DAKSH SUTHAR</span>
+          )}
         </div>
       </div>
     ),

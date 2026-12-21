@@ -5,7 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 
 const LINKS = [
   { href: "/admin", label: "Overview", exact: true },
-  { href: "/admin/posts", label: "Journal Posts" },
+  { href: "/admin/autopilot", label: "AI Autopilot" },
+  { href: "/admin/posts", label: "Blog Posts" },
   { href: "/admin/posts/new", label: "+ New Post" },
   { href: "/admin/analytics", label: "Analytics" },
   { href: "/admin/inbox", label: "Inbox" },

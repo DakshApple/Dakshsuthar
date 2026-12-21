@@ -28,13 +28,13 @@ export const SITE = {
 
 export const NAV = [
   { href: "/products", label: "Products" },
-  { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
-  { href: "/now", label: "Now" },
+  { href: "/about", label: "About" },
 ] as const;
 
 export const CMD_ITEMS = [
   { href: "/", icon: "H", name: "Home", sub: "Top" },
+  { href: "/book?topic=free-ai-consultation", icon: "✦", name: "Free 30-min AI consultation", sub: "Genartml" },
   { href: "/products", icon: "P", name: "Products (all ventures)", sub: "01" },
   { href: "/genartml", icon: "G", name: "Genartml (AI automation)", sub: "Live" },
   { href: "/extuter", icon: "E", name: "Extuter (JEE & NEET AI)", sub: "Live" },

@@ -12,7 +12,7 @@ export function Nav() {
   const open = openAtPath === pathname;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -23,30 +23,41 @@ export function Nav() {
   return (
     <>
       <nav className={`nav${scrolled ? " scrolled" : ""}`} id="nav">
-        <Link href="/" className="nav__logo" aria-label="Daksh Suthar Home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/signature-light.png" alt="Daksh Suthar" className="nav__sig" />
-        </Link>
-        <div className="nav__links">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className={isOn(n.href) ? "on" : undefined}>
-              {n.label}
-            </Link>
-          ))}
-        </div>
-        <div className="nav__right">
-          <Link href="/book" className="nav__book">
-            <span>Book a call</span>
-            <span className="arrow">→</span>
+        <div className="nav__inner">
+          <Link href="/" className="nav__logo" aria-label="Daksh Suthar Home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/signature-light.png" alt="Daksh Suthar" className="nav__sig" />
           </Link>
-          <button className="nav__menu" onClick={() => setOpenAtPath((p) => (p === pathname ? null : pathname))} aria-label={open ? "Close menu" : "Menu"} aria-expanded={open}>
-            {open ? "Close" : "Menu"}
-          </button>
+          <div className="nav__links">
+            {NAV.map((n) => (
+              <Link key={n.href} href={n.href} className={isOn(n.href) ? "on" : undefined}>
+                {n.label}
+              </Link>
+            ))}
+          </div>
+          <div className="nav__right">
+            <Link href="/book?topic=free-ai-consultation" className="nav__book">
+              <span>Free AI Call</span>
+              <span className="arrow">→</span>
+            </Link>
+            <button
+              className="nav__menu"
+              onClick={() => setOpenAtPath((p) => (p === pathname ? null : pathname))}
+              aria-label={open ? "Close menu" : "Menu"}
+              aria-expanded={open}
+            >
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
         </div>
       </nav>
 
       <div className={`mobile-menu${open ? " open" : ""}`} id="mobileMenu">
-        {[...NAV, { href: "/book", label: "Book" }].map((n, i) => (
+        {[
+          ...NAV,
+          { href: "/now", label: "Now" },
+          { href: "/book?topic=free-ai-consultation", label: "Free AI Call" },
+        ].map((n, i) => (
           <Link key={n.href} href={n.href} onClick={() => setOpenAtPath(null)}>
             {n.label} <em>{String(i + 1).padStart(2, "0")}</em>
           </Link>
@@ -55,4 +66,3 @@ export function Nav() {
     </>
   );
 }
-

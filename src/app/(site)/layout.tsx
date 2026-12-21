@@ -5,7 +5,6 @@ import { SiteRuntime } from "@/components/site/SiteRuntime";
 import { Tracker } from "@/components/site/Tracker";
 import { JsonLd, personSchema, websiteSchema, organizationSchema } from "@/lib/seo";
 import { getPublishedPosts, plainTitle } from "@/lib/posts";
-import { getNowSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -15,15 +14,14 @@ async function latestPostItems(): Promise<CmdItem[]> {
 }
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [extra, now] = await Promise.all([latestPostItems(), getNowSettings()]);
+  const extra = await latestPostItems();
   return (
     <>
       <JsonLd data={[personSchema(), websiteSchema(), organizationSchema()]} />
-      <div className="grain" aria-hidden="true"></div>
       <Nav />
       <main id="main">{children}</main>
       <Footer />
-      <CommandPalette extra={extra} statusLabel={now.statusLabel} statusNow={now.statusNow} />
+      <CommandPalette extra={extra} />
       <SiteRuntime />
       <Tracker />
     </>
