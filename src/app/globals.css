@@ -17,6 +17,15 @@
   --ink-3:   #6E6E6E;
   --ink-4:   #3D3D3D;
   --live:    #7FE7A4;
+  --ok:      #4ADE80;
+  --ok-bg:   rgba(74, 222, 128, 0.1);
+  --ok-bd:   rgba(74, 222, 128, 0.28);
+  --warn:    #FBBF24;
+  --warn-bg: rgba(251, 191, 36, 0.1);
+  --warn-bd: rgba(251, 191, 36, 0.28);
+  --danger:    #F87171;
+  --danger-bg: rgba(248, 113, 113, 0.1);
+  --danger-bd: rgba(248, 113, 113, 0.28);
 
   --serif: var(--font-serif), 'Instrument Serif', 'Times New Roman', serif;
   --sans:  var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -1790,7 +1799,8 @@ img, svg, iframe { display: block; max-width: 100%; }
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--ok);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
   flex-shrink: 0;
 }
 .m-hero__title {
@@ -3548,4 +3558,130 @@ img, svg, iframe { display: block; max-width: 100%; }
   .idea-block {
     padding: 15px 16px;
   }
+}
+
+/* ──────────────────────────────
+   SEMANTIC COLOR ACCENTS (RISK / CAP / SPEED / SOLO)
+   ────────────────────────────── */
+.tone--ok {
+  color: var(--ok);
+}
+.tone--warn {
+  color: var(--warn);
+}
+.tone--danger {
+  color: var(--danger);
+}
+
+.risk-meter--low {
+  color: var(--ok);
+  background: var(--ok-bg);
+  border-color: var(--ok-bd);
+}
+.risk-meter--low .risk-bar--on {
+  background: var(--ok);
+}
+.risk-meter--medium {
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-color: var(--warn-bd);
+}
+.risk-meter--medium .risk-bar--on {
+  background: var(--warn);
+}
+.risk-meter--high {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger-bd);
+}
+.risk-meter--high .risk-bar--on {
+  background: var(--danger);
+}
+
+.chip-risk--low.on {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #052e16;
+}
+.chip-risk--medium.on {
+  background: var(--warn);
+  border-color: var(--warn);
+  color: #451a03;
+}
+.chip-risk--high.on {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #450a0a;
+}
+.chip-solo.on {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #052e16;
+}
+
+.ideas-jump__pill--low:hover {
+  border-color: var(--ok-bd);
+  color: var(--ok);
+}
+.ideas-jump__pill--medium:hover {
+  border-color: var(--warn-bd);
+  color: var(--warn);
+}
+.ideas-jump__pill--high:hover {
+  border-color: var(--danger-bd);
+  color: var(--danger);
+}
+
+.idea-card--low {
+  border-top: 2px solid var(--ok-bd);
+}
+.idea-card--medium {
+  border-top: 2px solid var(--warn-bd);
+}
+.idea-card--high {
+  border-top: 2px solid var(--danger-bd);
+}
+
+.idea-pill--solo {
+  color: var(--ok);
+  background: var(--ok-bg);
+  border-color: var(--ok-bd);
+}
+
+.idea-block--risk {
+  border-color: var(--danger-bd);
+  background: rgba(248, 113, 113, 0.035);
+}
+.idea-block--risk h3 {
+  color: var(--danger);
+}
+.idea-risk-list li::marker {
+  color: var(--danger);
+}
+
+.idea-derisk {
+  border-color: var(--ok-bd);
+  background: rgba(74, 222, 128, 0.04);
+}
+.idea-derisk__label {
+  color: var(--ok);
+}
+
+.ideas-rule--low {
+  border-top: 2px solid var(--ok);
+}
+.ideas-rule--low .ideas-rule__k {
+  color: var(--ok);
+}
+.ideas-rule--medium {
+  border-top: 2px solid var(--warn);
+}
+.ideas-rule--medium .ideas-rule__k {
+  color: var(--warn);
+}
+.ideas-rule--high {
+  border-top: 2px solid var(--danger);
+}
+.ideas-rule--high .ideas-rule__k {
+  color: var(--danger);
 }

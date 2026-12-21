@@ -1,5 +1,7 @@
 export type RiskLevel = "Low" | "Medium" | "High";
 
+export type TeamTier = "Solo (1 person)" | "2-3 people" | "4+ team";
+
 export type IdeaCategory =
   | "Service + Automation"
   | "Vertical SaaS"
@@ -14,8 +16,11 @@ export type BusinessIdea = {
   category: IdeaCategory;
   risk: RiskLevel;
   capital: string;
+  capitalLevel: "low" | "medium" | "high";
   timeToRevenue: string;
+  speedLevel: "fast" | "medium" | "slow";
   teamFit: string;
+  teamTiers: TeamTier[];
   market: string;
   moat: string;
   whatToBuild: string;
@@ -35,8 +40,11 @@ export const AI_IDEAS_2027: BusinessIdea[] = [
     category: "Service + Automation",
     risk: "Low",
     capital: "Low",
+    capitalLevel: "low",
     timeToRevenue: "2 to 4 weeks",
+    speedLevel: "fast",
     teamFit: "Solo or 2 to 3 person team",
+    teamTiers: ["Solo (1 person)", "2-3 people"],
     market: "India + Global",
     moat: "Real call data & instant handoff",
     whatToBuild:
@@ -63,8 +71,11 @@ export const AI_IDEAS_2027: BusinessIdea[] = [
     category: "Service + Automation",
     risk: "Low",
     capital: "Low",
+    capitalLevel: "low",
     timeToRevenue: "2 to 3 weeks",
+    speedLevel: "fast",
     teamFit: "Solo or small agency",
+    teamTiers: ["Solo (1 person)", "2-3 people"],
     market: "India + Emerging Markets",
     moat: "Deep catalog, CRM & payment sync",
     whatToBuild:
@@ -91,8 +102,11 @@ export const AI_IDEAS_2027: BusinessIdea[] = [
     category: "Vertical SaaS",
     risk: "Low",
     capital: "Low to Medium",
+    capitalLevel: "low",
     timeToRevenue: "4 to 8 weeks",
+    speedLevel: "fast",
     teamFit: "2-person tech + finance pair",
+    teamTiers: ["Solo (1 person)", "2-3 people"],
     market: "India + Global",
     moat: "Accounting rules & historical client ledger",
     whatToBuild:
@@ -119,8 +133,11 @@ export const AI_IDEAS_2027: BusinessIdea[] = [
     category: "Vertical SaaS",
     risk: "Medium",
     capital: "Low to Medium",
+    capitalLevel: "medium",
     timeToRevenue: "6 to 10 weeks",
+    speedLevel: "medium",
     teamFit: "2 to 3 builders",
+    teamTiers: ["2-3 people"],
     market: "India + Global",
     moat: "Field-verified document & freight records",
     whatToBuild:
@@ -147,8 +164,11 @@ export const AI_IDEAS_2027: BusinessIdea[] = [
     category: "Vertical SaaS",
     risk: "Medium",
     capital: "Medium",
+    capitalLevel: "medium",
     timeToRevenue: "6 to 12 weeks",
+    speedLevel: "medium",
     teamFit: "Small product team",
+    teamTiers: ["2-3 people", "4+ team"],
     market: "India + US / Global",
     moat: "EHR hooks & payer denial history",
     whatToBuild:
@@ -175,8 +195,11 @@ export const AI_IDEAS_2027: BusinessIdea[] = [
     category: "Vertical SaaS",
     risk: "Medium",
     capital: "Medium",
+    capitalLevel: "medium",
     timeToRevenue: "8 to 12 weeks",
+    speedLevel: "medium",
     teamFit: "Domain + engineering pair",
+    teamTiers: ["2-3 people", "4+ team"],
     market: "India + Global",
     moat: "Trade rule graph & audit trails",
     whatToBuild:
@@ -203,8 +226,11 @@ export const AI_IDEAS_2027: BusinessIdea[] = [
     category: "Infrastructure",
     risk: "Medium",
     capital: "Medium",
+    capitalLevel: "medium",
     timeToRevenue: "6 to 10 weeks",
+    speedLevel: "medium",
     teamFit: "Strong engineering team",
+    teamTiers: ["2-3 people", "4+ team"],
     market: "Global",
     moat: "Production telemetry & policy engine",
     whatToBuild:
@@ -231,8 +257,11 @@ export const AI_IDEAS_2027: BusinessIdea[] = [
     category: "Consumer / EdTech",
     risk: "High",
     capital: "Medium",
+    capitalLevel: "medium",
     timeToRevenue: "8 to 16 weeks",
+    speedLevel: "slow",
     teamFit: "Product + distribution founder",
+    teamTiers: ["Solo (1 person)", "2-3 people"],
     market: "India + Global",
     moat: "Habit loop, community & learner memory",
     whatToBuild:
@@ -259,8 +288,11 @@ export const AI_IDEAS_2027: BusinessIdea[] = [
     category: "Vertical SaaS",
     risk: "High",
     capital: "Medium to High",
+    capitalLevel: "high",
     timeToRevenue: "10 to 16 weeks",
+    speedLevel: "slow",
     teamFit: "Engineering + industrial access",
+    teamTiers: ["4+ team"],
     market: "India + Global",
     moat: "Proprietary machine logs & fix history",
     whatToBuild:
@@ -287,8 +319,11 @@ export const AI_IDEAS_2027: BusinessIdea[] = [
     category: "Vertical SaaS",
     risk: "High",
     capital: "Medium to High",
+    capitalLevel: "high",
     timeToRevenue: "12 to 18 weeks",
+    speedLevel: "slow",
     teamFit: "B2B product + enterprise sales",
+    teamTiers: ["4+ team"],
     market: "Global + India",
     moat: "Audit-ready contract & field timeline",
     whatToBuild:
@@ -310,6 +345,13 @@ export const AI_IDEAS_2027: BusinessIdea[] = [
 ];
 
 export const RISK_OPTIONS: Array<"All" | RiskLevel> = ["All", "Low", "Medium", "High"];
+
+export const TEAM_OPTIONS: Array<"All" | TeamTier> = [
+  "All",
+  "Solo (1 person)",
+  "2-3 people",
+  "4+ team",
+];
 
 export const CATEGORY_OPTIONS: Array<"All" | IdeaCategory> = [
   "All",

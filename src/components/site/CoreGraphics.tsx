@@ -128,13 +128,13 @@ export function DiwaliTimelineGraphic({ progressPct }: { progressPct?: number })
           NOV 2026
         </text>
 
-        <circle cx={markerX} cy={trackY} r="10" stroke="rgba(255,255,255,0.35)" strokeWidth="1" className="diwali-pulse" />
-        <circle cx={markerX} cy={trackY} r="4.5" fill="#FAFAFA" />
+        <circle cx={markerX} cy={trackY} r="10" stroke="rgba(74, 222, 128, 0.45)" strokeWidth="1.25" className="diwali-pulse" />
+        <circle cx={markerX} cy={trackY} r="4.5" fill="#4ADE80" />
         <text
           x={markerX}
           y={trackY - 18}
           textAnchor="middle"
-          fill="rgba(255,255,255,0.85)"
+          fill="#4ADE80"
           fontSize="9.5"
           fontFamily="var(--mono), monospace"
           letterSpacing="1.5"

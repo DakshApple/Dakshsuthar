@@ -111,15 +111,15 @@ export default function AiBusinessIdeas2027Page() {
         </div>
 
         <div className="ideas-rules">
-          <div className="ideas-rule">
+          <div className="ideas-rule ideas-rule--low">
             <span className="ideas-rule__k">Low risk · Fast cash</span>
             <p>Start with 01, 02, or 03. Sell a narrow done-for-you automation first, learn where real operations break, then turn the repeatable core into software.</p>
           </div>
-          <div className="ideas-rule">
+          <div className="ideas-rule ideas-rule--medium">
             <span className="ideas-rule__k">Medium risk · Durable SaaS</span>
             <p>Pick 04, 05, 06, or 07. Keep a human approval step in the loop, wire deeply into boring legacy records, and charge for accuracy and saved hours.</p>
           </div>
-          <div className="ideas-rule">
+          <div className="ideas-rule ideas-rule--high">
             <span className="ideas-rule__k">High risk · Big swing</span>
             <p>Only touch 08, 09, or 10 if you already have strong distribution, real student reach, or trusted access inside factories and commercial contractors.</p>
           </div>
