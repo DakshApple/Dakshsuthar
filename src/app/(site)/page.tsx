@@ -85,7 +85,7 @@ export default async function HomePage() {
           </p>
           <div className="m-hero__ctas">
             <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
-              Free 30-min consultation <span className="arrow">→</span>
+              Have a chat on AI <span className="arrow">→</span>
             </Link>
             <Link href="/blog" className="btn btn--ghost">
               Read my notes
@@ -174,7 +174,7 @@ export default async function HomePage() {
 
         <div className="m-consult">
           <div className="m-consult__body">
-            <span className="m-consult__tag">Genartml · Free 30-min consultation</span>
+            <span className="m-consult__tag">Genartml · Free 30-min chat on AI</span>
             <p>
               I keep 30-minute slots open with our team for business owners who want an honest look at where AI fits. Tell us how you operate, and we will map out what speeds up growth and what isn&apos;t worth automating. Real humans, zero pitch deck.
             </p>
@@ -182,7 +182,7 @@ export default async function HomePage() {
           </div>
           <div className="m-consult__actions">
             <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
-              Book free consultation <span className="arrow">→</span>
+              Have a chat on AI <span className="arrow">→</span>
             </Link>
             <Link href="/blog/free-30-minute-ai-consultation-genartml" className="m-section__more">
               Why I started this ↗

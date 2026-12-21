@@ -24,7 +24,7 @@ export function Footer() {
           </div>
           <div className="footer__col">
             <h4>Connect</h4>
-            <Link href="/book?topic=free-ai-consultation">Free 30-min consultation</Link>
+            <Link href="/book?topic=free-ai-consultation">Have a chat on AI (free 30 min)</Link>
             <Link href="/ask">Ask Daksh</Link>
             <Link href="/contact">Contact</Link>
             <a href={SITE.socials.linkedin} target="_blank" rel="noopener me">LinkedIn ↗</a>

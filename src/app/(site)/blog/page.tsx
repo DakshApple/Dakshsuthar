@@ -77,7 +77,7 @@ export default async function BlogIndexPage() {
             Suggest a topic →
           </Link>
           <Link href="/book?topic=free-ai-consultation" className="btn btn--ghost">
-            Free 30-min consultation <span className="arrow">→</span>
+            Have a chat on AI <span className="arrow">→</span>
           </Link>
         </div>
       </section>
