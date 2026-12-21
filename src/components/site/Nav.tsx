@@ -37,7 +37,7 @@ export function Nav() {
           </div>
           <div className="nav__right">
             <Link href="/book?topic=free-ai-consultation" className="nav__book">
-              <span>Free AI Call</span>
+              <span>Free Consultation</span>
               <span className="arrow">→</span>
             </Link>
             <button
@@ -56,7 +56,7 @@ export function Nav() {
         {[
           ...NAV,
           { href: "/now", label: "Now" },
-          { href: "/book?topic=free-ai-consultation", label: "Free AI Call" },
+          { href: "/book?topic=free-ai-consultation", label: "Free Consultation" },
         ].map((n, i) => (
           <Link key={n.href} href={n.href} onClick={() => setOpenAtPath(null)}>
             {n.label} <em>{String(i + 1).padStart(2, "0")}</em>

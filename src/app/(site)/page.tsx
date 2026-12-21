@@ -1,4 +1,11 @@
 import Link from "next/link";
+import {
+  ConsultFlowGraphic,
+  DiwaliTimelineGraphic,
+  HeroUnderline,
+  PortraitMarks,
+  VentureGraphic,
+} from "@/components/site/CoreGraphics";
 import { IstClock } from "@/components/site/IstClock";
 import { ProductRowBrand } from "@/components/site/ProductBrand";
 import { RichTitle } from "@/components/site/RichTitle";
@@ -57,7 +64,7 @@ export default async function HomePage() {
   return (
     <div className="home-shell" id="top">
       {/* 01 · PERSONAL SPLIT HERO */}
-      <section className="m-hero m-hero--split">
+      <section className="m-hero m-hero--split m-hero--canvas">
         <div className="m-hero__copy">
           <div className="m-hero__eyebrow">
             <span className="m-hero__dot" aria-hidden="true" />
@@ -66,7 +73,11 @@ export default async function HomePage() {
             </span>
           </div>
           <h1 className="m-hero__title">
-            Hey, I&apos;m Daksh.
+            Hey, I&apos;m{" "}
+            <span className="m-hero__name">
+              Daksh.
+              <HeroUnderline />
+            </span>
             <em>Tinkering with AI, shipping products, figuring it out in public.</em>
           </h1>
           <p className="m-hero__sub">
@@ -74,7 +85,7 @@ export default async function HomePage() {
           </p>
           <div className="m-hero__ctas">
             <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
-              Free 30-min AI call <span className="arrow">→</span>
+              Free 30-min consultation <span className="arrow">→</span>
             </Link>
             <Link href="/blog" className="btn btn--ghost">
               Read my notes
@@ -86,14 +97,17 @@ export default async function HomePage() {
         </div>
 
         <div className="m-hero__card">
-          <div className="photo-frame m-hero__portrait">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/photos/daksh-skyline.jpg"
-              alt="Daksh Suthar smiling over the city skyline"
-              fetchPriority="high"
-              style={{ objectPosition: "center 18%" }}
-            />
+          <div className="m-hero__portrait-wrap">
+            <PortraitMarks />
+            <div className="photo-frame m-hero__portrait">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/photos/daksh-skyline.jpg"
+                alt="Daksh Suthar smiling over the city skyline"
+                fetchPriority="high"
+                style={{ objectPosition: "center 18%" }}
+              />
+            </div>
           </div>
           <div className="m-hero__sigrow">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -146,23 +160,29 @@ export default async function HomePage() {
                   {p.statusLabel}
                 </span>
               </div>
-              <p className="m-venture__desc">
-                {p.desc} {p.highlight ? <strong style={{ color: "var(--ink)" }}>{p.highlight}</strong> : null}
-              </p>
+              <div className="m-venture__content">
+                <p className="m-venture__desc">
+                  {p.desc} {p.highlight ? <strong style={{ color: "var(--ink)" }}>{p.highlight}</strong> : null}
+                </p>
+                <div className="m-venture__art">
+                  <VentureGraphic slug={p.slug} />
+                </div>
+              </div>
             </Link>
           ))}
         </div>
 
         <div className="m-consult">
           <div className="m-consult__body">
-            <span className="m-consult__tag">Genartml · Free 30-min AI call</span>
+            <span className="m-consult__tag">Genartml · Free 30-min consultation</span>
             <p>
-              I keep 30-minute slots open for business owners who want an honest take on AI. Tell us how your team actually runs, and we will map out what speeds up growth and what isn&apos;t worth automating. Zero pitch deck.
+              I keep 30-minute slots open with our team for business owners who want an honest look at where AI fits. Tell us how you operate, and we will map out what speeds up growth and what isn&apos;t worth automating. Real humans, zero pitch deck.
             </p>
+            <ConsultFlowGraphic />
           </div>
           <div className="m-consult__actions">
             <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
-              Book free 30-min call <span className="arrow">→</span>
+              Book free consultation <span className="arrow">→</span>
             </Link>
             <Link href="/blog/free-30-minute-ai-consultation-genartml" className="m-section__more">
               Why I started this ↗
@@ -179,6 +199,8 @@ export default async function HomePage() {
             Full /now log →
           </Link>
         </div>
+
+        <DiwaliTimelineGraphic />
 
         <div className="core-now">
           <div>
