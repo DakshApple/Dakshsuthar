@@ -151,26 +151,15 @@ export default async function BlogArticlePage({ params, searchParams }: Props) {
           <span aria-hidden="true">›</span>
           <Link href="/blog">Blog</Link>
           <span aria-hidden="true">›</span>
-          <span aria-current="page">{cleanPostTitle}</span>
+          <span className="breadcrumbs__current" aria-current="page">
+            {cleanPostTitle}
+          </span>
         </nav>
 
-        <div className="article__meta">
+        <div className="article__kicker">
           <span className="article__cat">{post.category}</span>
-          <span>Published {formatLongDate(pubDate)}</span>
-          {showUpdated && <span>Updated {formatLongDate(post.updatedAt)}</span>}
           <span>{post.readingMinutes} min read</span>
-          <Link href="/about" style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "var(--ink-2)" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/photos/daksh-headshot.jpg"
-              alt={SITE.name}
-              width={26}
-              height={26}
-              className="author-avatar"
-              style={{ width: 26, height: 26, objectPosition: "center 20%" }}
-            />
-            by {SITE.name}
-          </Link>
+          {showUpdated ? <span>Updated {formatLongDate(post.updatedAt)}</span> : null}
         </div>
 
         <h1 className="article__title">
@@ -179,11 +168,32 @@ export default async function BlogArticlePage({ params, searchParams }: Props) {
 
         {post.excerpt ? <p className="article__lede">{post.excerpt}</p> : null}
 
+        <div className="article__byline">
+          <Link href="/about" className="article__author">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/daksh-headshot.jpg"
+              alt={SITE.name}
+              width={36}
+              height={36}
+              className="article__author-avatar"
+              style={{ objectPosition: "center 20%" }}
+            />
+            <span className="article__author-text">
+              <strong>{SITE.name}</strong>
+              <span>Founder, Genartml · Ahmedabad</span>
+            </span>
+          </Link>
+          <div className="article__dates">
+            <span>Published {formatLongDate(pubDate)}</span>
+            {showUpdated ? <span>Updated {formatLongDate(post.updatedAt)}</span> : null}
+          </div>
+        </div>
+
         {post.coverImage ? (
           <div className="article__cover">
             <picture>
               {webpCover ? <source srcSet={webpCover} type="image/webp" /> : null}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={post.coverImage} alt={coverAlt} width={1200} height={630} fetchPriority="high" />
             </picture>
           </div>
@@ -192,11 +202,26 @@ export default async function BlogArticlePage({ params, searchParams }: Props) {
         {h2Toc.length >= 2 && (
           <nav className="article__toc" aria-label="Table of contents">
             <div className="article__toc-label">In this post</div>
-            {toc.map((item) => (
-              <a key={item.id} href={`#${item.id}`} className={item.level === 3 ? "sub" : undefined}>
-                {item.text}
-              </a>
-            ))}
+            <div className="article__toc-grid">
+              {toc.map((item, idx) => {
+                const h2Index =
+                  item.level === 2
+                    ? toc.slice(0, idx + 1).filter((t) => t.level === 2).length
+                    : null;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    className={item.level === 3 ? "sub" : "top"}
+                  >
+                    {h2Index !== null ? (
+                      <span className="article__toc-num">{String(h2Index).padStart(2, "0")}</span>
+                    ) : null}
+                    <span>{item.text}</span>
+                  </a>
+                );
+              })}
+            </div>
           </nav>
         )}
 
@@ -249,30 +274,42 @@ export default async function BlogArticlePage({ params, searchParams }: Props) {
       </article>
 
       {related.length > 0 && (
-        <section className="section" style={{ borderTop: "1px solid var(--line)" }}>
-          <div className="section__head reveal in">
-            <div className="section__label">Related posts</div>
-            <Link href="/blog" className="section__label" style={{ color: "var(--ink-2)" }}>
-              All posts →
-            </Link>
-          </div>
-          <div className="journal__grid">
-            {related.map((r) => (
-              <Link key={r.id} href={`/blog/${r.slug}`} className="journal__card reveal in">
-                <div className="journal__meta">
-                  <span className="journal__cat">{r.category}</span>
-                  <span>{formatLongDate(r.publishedAt ?? r.createdAt)}</span>
-                  <span>{r.readingMinutes} min</span>
-                </div>
-                <h3 className="journal__title">
-                  <RichTitle text={r.title} />
-                </h3>
-                {r.excerpt ? <p className="journal__excerpt">{r.excerpt}</p> : null}
-                <span className="journal__read">
-                  Read post <span className="arrow">→</span>
-                </span>
+        <section className="article-related">
+          <div className="home-shell">
+            <div className="m-section__head">
+              <span className="m-section__label">Related posts</span>
+              <Link href="/blog" className="m-section__more">
+                All posts →
               </Link>
-            ))}
+            </div>
+            <div className="blog-grid blog-grid--related">
+              {related.map((r) => {
+                const rCover = r.coverImage || `/og/${r.slug}`;
+                const rAlt = COVER_ALTS[r.slug] || plainTitle(r.title);
+                return (
+                  <Link key={r.id} href={`/blog/${r.slug}`} className="blog-card">
+                    <div className="blog-card__thumb">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={rCover} alt={rAlt} width={1200} height={630} loading="lazy" />
+                    </div>
+                    <div className="blog-card__body">
+                      <div className="blog-card__meta">
+                        <span className="journal__cat">{r.category}</span>
+                        <span>{formatLongDate(r.publishedAt ?? r.createdAt)}</span>
+                        <span>{r.readingMinutes} min</span>
+                      </div>
+                      <h3 className="blog-card__title">
+                        <RichTitle text={r.title} />
+                      </h3>
+                      {r.excerpt ? <p className="blog-card__excerpt">{r.excerpt}</p> : null}
+                      <span className="blog-card__read">
+                        Read note <span className="arrow">→</span>
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </section>
       )}
