@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { IstClock } from "@/components/site/IstClock";
 import { ProductRowBrand } from "@/components/site/ProductBrand";
 import { RichTitle } from "@/components/site/RichTitle";
 import { formatLongDate, getPublishedPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
-import { getProductsSettings } from "@/lib/settings";
+import { getNowSettings, getProductsSettings } from "@/lib/settings";
 import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -16,39 +17,120 @@ export const metadata = pageMetadata({
   image: "/opengraph-image",
 });
 
+const SNAPSHOTS = [
+  {
+    src: "/photos/daksh-mountains-wide.jpg",
+    alt: "Daksh Suthar standing on a mountain ridge above clouds",
+    caption: "offline, above the clouds",
+    position: "center 45%",
+  },
+  {
+    src: "/photos/daksh-studio.jpg",
+    alt: "Daksh Suthar sitting on a desk with his laptop",
+    caption: "between builds",
+    position: "center 20%",
+  },
+  {
+    src: "/photos/daksh-speaking.jpg",
+    alt: "Daksh Suthar speaking on stage",
+    caption: "on stage",
+    position: "center 18%",
+  },
+  {
+    src: "/photos/daksh-ai-tee.jpg",
+    alt: "Daksh Suthar wearing an AI content chaos and cookies t-shirt",
+    caption: "content, chaos & cookies",
+    position: "center 28%",
+  },
+];
+
 export default async function HomePage() {
-  const [posts, products] = await Promise.all([
+  const [posts, products, now] = await Promise.all([
     getPublishedPosts(),
     getProductsSettings(),
+    getNowSettings(),
   ]);
   const latestPosts = posts.slice(0, 5);
+  const buildingNow = (now.building ?? []).slice(0, 4);
+  const consumingNow = (now.consuming ?? []).slice(0, 4);
 
   return (
     <div className="home-shell" id="top">
-      {/* 01 · HERO */}
-      <section className="m-hero">
-        <div className="m-hero__eyebrow">Ahmedabad, India · Genartml, Extuter &amp; Evoluter</div>
-        <h1 className="m-hero__title">
-          Daksh Suthar.
-          <em>Building AI systems that actually run.</em>
-        </h1>
-        <p className="m-hero__sub">
-          Founder of <strong>Genartml</strong>, a nine-person AI automation company building voice agents, workflows, and custom software for Indian businesses. That work funds Extuter and Evoluter.
-        </p>
-        <div className="m-hero__ctas">
-          <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
-            Free 30-min AI call <span className="arrow">→</span>
-          </Link>
-          <Link href="/blog" className="btn btn--ghost">
-            Read the blog
-          </Link>
+      {/* 01 · PERSONAL SPLIT HERO */}
+      <section className="m-hero m-hero--split">
+        <div className="m-hero__copy">
+          <div className="m-hero__eyebrow">
+            <span className="m-hero__dot" aria-hidden="true" />
+            <span>
+              Ahmedabad · <IstClock suffix=" IST" /> · Diwali 2027
+            </span>
+          </div>
+          <h1 className="m-hero__title">
+            Hey, I&apos;m Daksh.
+            <em>Tinkering with AI, shipping products, figuring it out in public.</em>
+          </h1>
+          <p className="m-hero__sub">
+            I got into tech completely randomly, got obsessed with AI, and dropped out of college to build full-time. Today I run <strong>Genartml</strong> with nine people in Ahmedabad, ship Extuter and Evoluter on the side, and argue with AI models before making big bets.
+          </p>
+          <div className="m-hero__ctas">
+            <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
+              Free 30-min AI call <span className="arrow">→</span>
+            </Link>
+            <Link href="/blog" className="btn btn--ghost">
+              Read my notes
+            </Link>
+            <Link href="/ask" className="m-section__more m-hero__ask">
+              Ask me anything ↗
+            </Link>
+          </div>
+        </div>
+
+        <div className="m-hero__card">
+          <div className="photo-frame m-hero__portrait">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/daksh-skyline.jpg"
+              alt="Daksh Suthar smiling over the city skyline"
+              fetchPriority="high"
+              style={{ objectPosition: "center 18%" }}
+            />
+          </div>
+          <div className="m-hero__sigrow">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/signature-light.png"
+              alt="Daksh signature"
+              className="m-hero__sig"
+            />
+            <span className="m-hero__loc">Ahmedabad, IN</span>
+          </div>
         </div>
       </section>
 
-      {/* 02 · VENTURES */}
+      {/* 02 · REAL-LIFE SNAPSHOTS */}
+      <section className="m-section m-section--tight" aria-label="Snapshots">
+        <div className="core-strip">
+          {SNAPSHOTS.map((item) => (
+            <figure key={item.src} className="core-card">
+              <div className="photo-frame core-card__frame">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  style={{ objectPosition: item.position }}
+                />
+              </div>
+              <figcaption className="core-card__cap">{item.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* 03 · WHAT I'M BUILDING */}
       <section className="m-section" id="building">
         <div className="m-section__head">
-          <span className="m-section__label">Ventures</span>
+          <span className="m-section__label">What I&apos;m building</span>
           <Link href="/products" className="m-section__more">
             All products →
           </Link>
@@ -73,26 +155,65 @@ export default async function HomePage() {
 
         <div className="m-consult">
           <div className="m-consult__body">
-            <span className="m-consult__tag">Genartml · Free 30-min AI consultation</span>
+            <span className="m-consult__tag">Genartml · Free 30-min AI call</span>
             <p>
-              Unsure where AI helps your business, or where it doesn&apos;t? Book a free 30-minute call. We look at how you operate and give you an honest map before you spend a rupee.
+              I keep 30-minute slots open for business owners who want an honest take on AI. Tell us how your team actually runs, and we will map out what speeds up growth and what isn&apos;t worth automating. Zero pitch deck.
             </p>
           </div>
           <div className="m-consult__actions">
             <Link href="/book?topic=free-ai-consultation" className="btn btn--primary">
-              Book free call <span className="arrow">→</span>
+              Book free 30-min call <span className="arrow">→</span>
             </Link>
             <Link href="/blog/free-30-minute-ai-consultation-genartml" className="m-section__more">
-              How it works ↗
+              Why I started this ↗
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 03 · LATEST WRITING */}
+      {/* 04 · RIGHT NOW */}
+      <section className="m-section" id="now">
+        <div className="m-section__head">
+          <span className="m-section__label">Right now · {now.updatedLabel}</span>
+          <Link href="/now" className="m-section__more">
+            Full /now log →
+          </Link>
+        </div>
+
+        <div className="core-now">
+          <div>
+            <h2 className="core-now__heading">Building</h2>
+            <ul className="core-now__list">
+              {buildingNow.map((item, idx) => (
+                <li key={`${item.task}-${idx}`} className="core-now__row">
+                  <span>
+                    <RichTitle text={item.task} />
+                  </span>
+                  <span className="core-now__meta">{item.meta}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="core-now__heading">Reading &amp; thinking</h2>
+            <ul className="core-now__list">
+              {consumingNow.map((item, idx) => (
+                <li key={`${item.task}-${idx}`} className="core-now__row">
+                  <span>
+                    <RichTitle text={item.task} />
+                  </span>
+                  <span className="core-now__meta">{item.meta}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 05 · LATEST NOTES + SIGN-OFF */}
       <section className="m-section" id="blog">
         <div className="m-section__head">
-          <span className="m-section__label">Latest writing</span>
+          <span className="m-section__label">Latest notes</span>
           <Link href="/blog" className="m-section__more">
             All posts →
           </Link>
@@ -119,34 +240,21 @@ export default async function HomePage() {
             ))}
           </div>
         )}
-      </section>
 
-      {/* 04 · ABOUT */}
-      <section className="m-section" id="about">
-        <div className="m-section__head">
-          <span className="m-section__label">About</span>
-          <Link href="/about" className="m-section__more">
-            Full story →
-          </Link>
-        </div>
-
-        <div className="m-about">
-          <div className="photo-frame m-about__photo">
+        <div className="m-signoff">
+          <div className="m-signoff__left">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/photos/daksh-skyline.jpg" alt="Daksh Suthar" style={{ objectPosition: "center 20%" }} />
+            <img
+              src="/brand/signature-light.png"
+              alt="Daksh signature"
+              className="m-signoff__sig"
+            />
+            <p>Always happy to talk AI systems, products, or books over chai in Ahmedabad.</p>
           </div>
-          <div className="m-about__body">
-            <p>
-              I started randomly by tinkering with software on my laptop, got into AI, and dropped out of college to build full-time. Today my goal is simple: by <strong>Diwali 2027</strong>, Genartml is the company Ahmedabad thinks of first when a business needs software or AI built properly.
-            </p>
-            <p>
-              I write honest notes on AI systems, founder decisions, and shipping products every alternate day on this blog.
-            </p>
-            <div className="m-about__links">
-              <Link href="/about">More about me →</Link>
-              <Link href="/now">What I&apos;m doing now →</Link>
-              <Link href="/contact">Contact →</Link>
-            </div>
+          <div className="m-signoff__links">
+            <Link href="/about">Full story →</Link>
+            <Link href="/ask">Ask me anything →</Link>
+            <Link href="/contact">Contact →</Link>
           </div>
         </div>
       </section>
