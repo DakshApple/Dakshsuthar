@@ -37,7 +37,8 @@ export function Nav() {
           </div>
           <div className="nav__right">
             <Link href="/book?topic=free-ai-consultation" className="nav__book">
-              <span>Have a chat on AI</span>
+              <span className="nav__book-full">Have a chat on AI</span>
+              <span className="nav__book-short">Chat</span>
               <span className="arrow">→</span>
             </Link>
             <button

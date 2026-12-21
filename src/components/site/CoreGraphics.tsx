@@ -48,7 +48,6 @@ export function DiwaliTimelineGraphic({ progressPct }: { progressPct?: number })
 
   const x0 = 28;
   const x1 = 732;
-  const trackY = 40;
   const markerX = Math.round(x0 + (x1 - x0) * pct);
 
   const checkpoints = [
@@ -68,93 +67,54 @@ export function DiwaliTimelineGraphic({ progressPct }: { progressPct?: number })
 
       <svg
         className="diwali-card__svg"
-        viewBox="0 0 760 92"
+        viewBox="0 0 760 44"
         fill="none"
         role="img"
         aria-label="Timeline from November 2026 to Diwali 2027 with quarterly checkpoints"
       >
         <line
           x1={x0}
-          y1={trackY}
+          y1={22}
           x2={x1}
-          y2={trackY}
+          y2={22}
           stroke="rgba(255,255,255,0.16)"
-          strokeWidth="1.25"
+          strokeWidth="1.5"
           strokeDasharray="4 6"
         />
         <line
           x1={x0}
-          y1={trackY}
+          y1={22}
           x2={markerX}
-          y2={trackY}
+          y2={22}
           stroke="rgba(255,255,255,0.9)"
-          strokeWidth="1.75"
+          strokeWidth="2"
         />
 
         {checkpoints.map((cp) => (
-          <g key={cp.label}>
-            <line
-              x1={cp.x}
-              y1={trackY - 6}
-              x2={cp.x}
-              y2={trackY + 6}
-              stroke="rgba(255,255,255,0.3)"
-              strokeWidth="1"
-            />
-            <text
-              x={cp.x}
-              y={trackY + 28}
-              textAnchor="middle"
-              fill="rgba(255,255,255,0.44)"
-              fontSize="10"
-              fontFamily="var(--mono), monospace"
-              letterSpacing="1.4"
-            >
-              {cp.label}
-            </text>
-          </g>
+          <line
+            key={cp.label}
+            x1={cp.x}
+            y1={15}
+            x2={cp.x}
+            y2={29}
+            stroke="rgba(255,255,255,0.34)"
+            strokeWidth="1.25"
+          />
         ))}
 
-        <circle cx={x0} cy={trackY} r="4.5" fill="#FAFAFA" />
-        <text
-          x={x0}
-          y={trackY + 28}
-          textAnchor="start"
-          fill="rgba(255,255,255,0.72)"
-          fontSize="10"
-          fontFamily="var(--mono), monospace"
-          letterSpacing="1.4"
-        >
-          NOV 2026
-        </text>
-
-        <circle cx={markerX} cy={trackY} r="10" stroke="rgba(74, 222, 128, 0.45)" strokeWidth="1.25" className="diwali-pulse" />
-        <circle cx={markerX} cy={trackY} r="4.5" fill="#4ADE80" />
-        <text
-          x={markerX}
-          y={trackY - 18}
-          textAnchor="middle"
-          fill="#4ADE80"
-          fontSize="9.5"
-          fontFamily="var(--mono), monospace"
-          letterSpacing="1.5"
-        >
-          NOW
-        </text>
-
-        <circle cx={x1} cy={trackY} r="6" fill="#0A0A0A" stroke="#FAFAFA" strokeWidth="1.5" />
-        <text
-          x={x1}
-          y={trackY + 28}
-          textAnchor="end"
-          fill="rgba(255,255,255,0.9)"
-          fontSize="10"
-          fontFamily="var(--mono), monospace"
-          letterSpacing="1.4"
-        >
-          DIWALI 2027
-        </text>
+        <circle cx={x0} cy={22} r="5" fill="#FAFAFA" />
+        <circle cx={markerX} cy={22} r="11" stroke="rgba(74, 222, 128, 0.45)" strokeWidth="1.5" className="diwali-pulse" />
+        <circle cx={markerX} cy={22} r="5" fill="#4ADE80" />
+        <circle cx={x1} cy={22} r="6.5" fill="#0A0A0A" stroke="#FAFAFA" strokeWidth="1.75" />
       </svg>
+
+      <div className="diwali-card__labels">
+        <span>Nov 2026</span>
+        <span className="diwali-card__q">Feb &apos;27</span>
+        <span className="diwali-card__q">May &apos;27</span>
+        <span className="diwali-card__q">Aug &apos;27</span>
+        <span className="diwali-card__end">Diwali 2027</span>
+      </div>
 
       <p className="diwali-card__note">
         By Diwali 2027, the company Ahmedabad thinks of first when a business needs software or AI built properly.
@@ -257,57 +217,21 @@ export function VentureGraphic({ slug }: { slug: string }) {
 
 export function ConsultFlowGraphic() {
   return (
-    <svg
-      className="consult-flow"
-      viewBox="0 0 560 58"
-      fill="none"
-      role="img"
-      aria-label="Three-step human consultation flow: your workflow, honest audit, action map"
-    >
-      <rect x="1" y="9" width="156" height="40" rx="8" fill="#111111" stroke="rgba(255,255,255,0.18)" />
-      <circle cx="20" cy="29" r="3" fill="#FAFAFA" />
-      <text
-        x="32"
-        y="33"
-        fill="rgba(255,255,255,0.88)"
-        fontSize="10"
-        fontFamily="var(--mono), monospace"
-        letterSpacing="1.1"
-      >
-        01 YOUR WORKFLOW
-      </text>
-
-      <line x1="158" y1="29" x2="196" y2="29" stroke="rgba(255,255,255,0.36)" strokeWidth="1.2" />
-      <path d="M190 24.5L196 29L190 33.5" stroke="rgba(255,255,255,0.65)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-
-      <rect x="198" y="9" width="156" height="40" rx="8" fill="#111111" stroke="rgba(255,255,255,0.28)" />
-      <circle cx="217" cy="29" r="3" fill="#FAFAFA" />
-      <text
-        x="229"
-        y="33"
-        fill="rgba(255,255,255,0.9)"
-        fontSize="10"
-        fontFamily="var(--mono), monospace"
-        letterSpacing="1.1"
-      >
-        02 HONEST AUDIT
-      </text>
-
-      <line x1="355" y1="29" x2="393" y2="29" stroke="rgba(255,255,255,0.36)" strokeWidth="1.2" />
-      <path d="M387 24.5L393 29L387 33.5" stroke="rgba(255,255,255,0.65)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-
-      <rect x="395" y="9" width="164" height="40" rx="8" fill="#111111" stroke="rgba(255,255,255,0.42)" />
-      <circle cx="414" cy="29" r="3" fill="#FAFAFA" />
-      <text
-        x="426"
-        y="33"
-        fill="#FAFAFA"
-        fontSize="10"
-        fontFamily="var(--mono), monospace"
-        letterSpacing="1.1"
-      >
-        03 ACTION MAP
-      </text>
-    </svg>
+    <div className="consult-steps" role="list" aria-label="Three-step human consultation flow">
+      <div className="consult-step" role="listitem">
+        <span className="consult-step__dot" aria-hidden="true" />
+        <span>01 Your workflow</span>
+      </div>
+      <span className="consult-step__arrow" aria-hidden="true">→</span>
+      <div className="consult-step" role="listitem">
+        <span className="consult-step__dot" aria-hidden="true" />
+        <span>02 Honest audit</span>
+      </div>
+      <span className="consult-step__arrow" aria-hidden="true">→</span>
+      <div className="consult-step consult-step--end" role="listitem">
+        <span className="consult-step__dot" aria-hidden="true" />
+        <span>03 Action map</span>
+      </div>
+    </div>
   );
 }
