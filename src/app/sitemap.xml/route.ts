@@ -20,6 +20,7 @@ export async function GET() {
   const staticPaths = [
     "/",
     "/blog",
+    "/ai-business-ideas-2027",
     "/about",
     "/products",
     "/genartml",

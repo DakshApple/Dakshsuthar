@@ -18,6 +18,7 @@ export function Footer() {
             <h4>Site</h4>
             <Link href="/products">Products</Link>
             <Link href="/blog">Blog</Link>
+            <Link href="/ai-business-ideas-2027">2027 AI ideas</Link>
             <Link href="/about">About</Link>
             <Link href="/now">Now</Link>
             <Link href="/press">Press kit</Link>

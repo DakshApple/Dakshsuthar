@@ -29,6 +29,7 @@ export const SITE = {
 export const NAV = [
   { href: "/products", label: "Products" },
   { href: "/blog", label: "Blog" },
+  { href: "/ai-business-ideas-2027", label: "2027 Ideas" },
   { href: "/about", label: "About" },
 ] as const;
 
@@ -42,6 +43,7 @@ export const CMD_ITEMS = [
   { href: "/about", icon: "A", name: "About Daksh", sub: "02" },
   { href: "/now", icon: "N", name: "Right now", sub: "Live" },
   { href: "/blog", icon: "B", name: "Blog", sub: "Notes & essays" },
+  { href: "/ai-business-ideas-2027", icon: "10", name: "Top 10 AI business ideas (2027)", sub: "Playbook" },
   { href: "/book", icon: "C", name: "Book a meeting", sub: "Calendar" },
   { href: "/ask", icon: "?", name: "Ask Daksh", sub: "Anything" },
   { href: "/contact", icon: "M", name: "Contact / Speaking", sub: "Direct" },

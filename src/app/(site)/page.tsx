@@ -234,6 +234,17 @@ export default async function HomePage() {
 
       {/* 05 · LATEST NOTES + SIGN-OFF */}
       <section className="m-section" id="blog">
+        <Link href="/ai-business-ideas-2027" className="ideas-promo">
+          <div className="ideas-promo__body">
+            <span className="ideas-promo__tag">New playbook · 2027</span>
+            <p className="ideas-promo__title">Top 10 AI Business Ideas to Work On for 2027</p>
+            <p className="ideas-promo__sub">Researched execution blueprints, capital needs, and honest risk appetites. Zero thin wrappers.</p>
+          </div>
+          <span className="ideas-promo__cta">
+            Explore all 10 <span className="arrow">→</span>
+          </span>
+        </Link>
+
         <div className="m-section__head">
           <span className="m-section__label">Latest notes</span>
           <Link href="/blog" className="m-section__more">
