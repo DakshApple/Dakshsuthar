@@ -204,11 +204,13 @@ const SEED_TOPICS: AutopilotTopic[] = [
   },
 ];
 
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+
 export const DEFAULT_AUTOPILOT_SETTINGS: AutopilotSettings = {
   enabled: true,
   mode: "published",
   cadenceHours: 44,
-  model: "gemini-2.5-flash",
+  model: DEFAULT_GEMINI_MODEL,
   topics: SEED_TOPICS,
   runs: [],
 };
@@ -268,11 +270,14 @@ export async function getAutopilotSettings(): Promise<AutopilotSettings> {
     const { data, error } = await supabaseAdmin.from("settings").select("value").eq("key", "autopilot").maybeSingle();
     if (error || !data?.value || typeof data.value !== "object") return DEFAULT_AUTOPILOT_SETTINGS;
     const raw = data.value as Partial<AutopilotSettings>;
+    const savedModel = typeof raw.model === "string" ? raw.model.trim() : "";
+    const model =
+      !savedModel || savedModel === "gemini-2.5-flash" ? DEFAULT_GEMINI_MODEL : savedModel;
     return {
       enabled: raw.enabled ?? DEFAULT_AUTOPILOT_SETTINGS.enabled,
       mode: raw.mode === "draft" ? "draft" : "published",
       cadenceHours: Math.max(12, Number(raw.cadenceHours ?? 44)),
-      model: typeof raw.model === "string" && raw.model.trim() ? raw.model.trim() : "gemini-2.5-flash",
+      model,
       topics: Array.isArray(raw.topics) && raw.topics.length > 0 ? raw.topics : SEED_TOPICS,
       runs: Array.isArray(raw.runs) ? raw.runs.slice(0, 30) : [],
     };

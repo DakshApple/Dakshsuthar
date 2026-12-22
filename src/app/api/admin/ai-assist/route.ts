@@ -46,7 +46,7 @@ Title: ${cleanTitle}
 Body:
 ${bodyText}`;
 
-        const res = await ai.models.generateContent({ model: "gemini-2.5-flash", contents: prompt });
+        const res = await ai.models.generateContent({ model: "gemini-3.5-flash-lite", contents: prompt });
         const raw = (res.text || "").replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
         const json = JSON.parse(raw);
         return NextResponse.json({ ...json, fallback: false });

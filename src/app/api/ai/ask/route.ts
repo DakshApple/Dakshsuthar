@@ -55,7 +55,7 @@ export async function POST(req: Request) {
 
         const prompt = `You are answering on behalf of Daksh Suthar on his personal website. Be concise, direct, founder-to-founder, and honest with zero fluff, emojis, hype words, or corporate jargon. Never mention Daksh's age or any specific revenue figures. Never use em-dashes; use plain periods, commas, or colons. Ground your answer strictly in the facts and posts below. If something isn't covered (like exact private pricing), say so plainly and suggest booking a call (/book) or sending the question directly.\n\nFOUNDER CONTEXT:\n${FOUNDER_FACTS}\n\nBLOG POSTS:\n${postContext}\n\nVISITOR QUESTION:\n${question}`;
 
-        const res = await ai.models.generateContent({ model: "gemini-2.5-flash", contents: prompt });
+        const res = await ai.models.generateContent({ model: "gemini-3.5-flash-lite", contents: prompt });
         const answer = res.text?.trim();
         if (answer) {
           return NextResponse.json({ answer, sources: topSources, mode: "ai" });
